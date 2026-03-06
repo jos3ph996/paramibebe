@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para mi Luna, Keysi ❤️</title>
+    <style>
+        :root {
+            --primary-love: #ff4d4d;
+            --spotify-green: #1DB954;
+            --moon-gold: #fdf2d5; 
+            --bg-dark: #05070a; 
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-dark);
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            overflow: hidden;
+            text-align: center;
+            touch-action: none; /* Crucial para táctil */
+        }
+
+        /* --- EFECTOS MÁGICOS (Fondo) --- */
+        #contenedor-magico {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .estrella-fija { position: absolute; background: white; border-radius: 50%; opacity: 0; animation: parpadear var(--d) linear infinite; }
+        .destello-caida { position: absolute; background: linear-gradient(to bottom, white, transparent); width: 2px; height: 40px; opacity: 0.6; animation: caer var(--d) linear infinite; }
+        @keyframes parpadear { 0%, 100% { opacity: 0; transform: scale(0.5); } 50% { opacity: 0.8; transform: scale(1.2); } }
+        @keyframes caer { 0% { transform: translateY(-100px); opacity: 0; } 10% { opacity: 0.7; } 100% { transform: translateY(110vh); opacity: 0; } }
+
+        /* --- ESCENA INICIO (ARREGLADA PARA PC Y MÓVIL) --- */
+        #escena-inicio {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 600px; /* EVITA QUE SE ESTIRE EN PC */
+            padding: 20px;
+            box-sizing: border-box;
+            z-index: 10;
+        }
+
+        .frases-previas h2 {
+            font-size: 2rem; /* Tamaño intermedio */
+            color: var(--moon-gold);
+            margin-bottom: 10px;
+        }
+
+        .frases-previas p {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        /* Contenedor responsivo para la mesa */
+        .mesa-container {
+            width: 100%;
+            max-width: 500px; /* Ancho controlado en PC */
+            height: 250px;
+            position: relative;
+            margin: 10px auto;
+            display: flex;
+            justify-content: center;
+            overflow: visible; /* Deja que el disco flote fuera */
+        }
+
+        #disco {
+            width: 110px;
+            height: 110px;
+            position: absolute;
+            z-index: 30;
+            cursor: grab;
+            touch-action: none;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+            /* Posicionamiento inicial centrado en la mesa */
+            left: 50px; /* Ajusta esto si lo quieres más a la izq en PC */
+            top: 20px;
+        }
+
+        #radio-container {
+            width: 150px;
+            height: 150px;
+            position: absolute;
+            z-index: 15;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Posicionamiento inicial a la der en la mesa */
+            right: 50px; /* Ajusta esto si lo quieres más a la der en PC */
+            bottom: 50px;
+        }
+
+        /* Guía visual para soltar (puntos) */
+        #radio-container.drag-over {
+            border: 2px dashed #fff;
+            border-radius: 20px;
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        #radio { width: 130px; }
+
+        .mesita {
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            height: 15px;
+            background: linear-gradient(to bottom, #3d2b1f, #2a1d15);
+            border-radius: 10px;
+            z-index: 5;
+        }
+
+        .instruccion-final {
+            margin-top: 30px;
+            opacity: 0.6;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            width: 100%;
+        }
+
+        /* --- PANTALLA FINAL (Mantenida estética) --- */
+        #pantalla-final {
+            display: none;
+            width: 100%;
+            max-width: 500px; /* Centrado en PC */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            animation: fadeIn 2s;
+            padding: 20px;
+        }
+
+        .album-card {
+            width: 100%;
+            background: #121212;
+            padding: 15px;
+            border-radius: 20px;
+            border: 1px solid #222;
+            box-sizing: border-box;
+        }
+
+        .luna-full {
+            width: 100%;
+            aspect-ratio: 1/1; /* Mantiene cuadrado */
+            border-radius: 12px;
+            background-image: url('https://images.unsplash.com/photo-1532693322450-2cb5c511067d?q=80&w=1000&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+        }
+
+        .info-track-container {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .info-track h3 { margin: 0; font-size: 1.2rem; }
+        .info-track p { margin: 0; color: var(--spotify-green); font-size: 1rem; }
+
+        .disco-mini {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            animation: girar 4s linear infinite;
+        }
+
+        @keyframes girar { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .mensaje-largo h1 { font-size: 1.8rem; color: var(--moon-gold); margin: 20px 0 10px; }
+        .texto-poetico { font-size: 1rem; line-height: 1.6; color: #ccc; }
+
+        #btn-volver {
+            background: none;
+            color: #666;
+            border: 1px solid #333;
+            padding: 10px 25px;
+            border-radius: 20px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        /* Media Query para pantallas pequeñas (Celular) */
+        @media (max-width: 600px) {
+            .frases-previas h2 { font-size: 1.5rem; }
+            #disco { width: 100px; height: 100px; left: 10%; }
+            #radio-container { width: 130px; height: 130px; right: 10%; }
+            #radio { width: 110px; }
+            .info-track h3 { font-size: 1rem; }
+            .info-track p { font-size: 0.8rem; }
+            .disco-mini { width: 50px; height: 50px; }
+            .mensaje-largo h1 { font-size: 1.4rem; }
+            .texto-poetico { font-size: 0.85rem; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="contenedor-magico"></div>
+
+    <div id="escena-inicio">
+        <div class="frases-previas">
+            <h2>HOLI CORAZONNNN DE MELONNNN❤️</h2>
+            <p>Mi bebe se que estas malita y estresada asi qué te hice este pequeño detalle. Sabes que ahora quisiera ofrecerte más, pero te lo hare saber con lo poco que puedo y sé hacer. Besotesss mi reyna bella!</p>
+        </div>
+        <div class="mesa-container">
+            <img src="vinilo.png" id="disco">
+            <div id="radio-container">
+                <img src="radio.png" id="radio">
+            </div>
+            <div class="mesita"></div>
+        </div>
+        <p class="instruccion-final">ARRASTRA EL DISCO A LA RADIO</p>
+    </div>
+
+    <div id="pantalla-final">
+        <div class="album-card">
+            <div class="luna-full"></div>
+            <div class="info-track-container">
+                <div class="info-track">
+                    <h3>Risk It All</h3>
+                    <p>Bruno Mars</p>
+                </div>
+                <img src="vinilo.png" class="disco-mini">
+            </div>
+        </div>
+        <div class="mensaje-largo">
+            <h1>Una estrella grandote <br>para mi estrella grandota ❤️</h1>
+            <p class="texto-poetico">"Dicen que la luna es hermosa, pero es porque aún no han visto cómo brillas tú. Gracias por ser mi refugio... PSDT: mira la lunita"</p>
+        </div>
+        <button id="btn-volver" onclick="volver()">Volver</button>
+    </div>
+
+    <audio id="musica" src="musica.mp3" loop></audio>
+
+    <script>
+        // Estrellas
+        const contenedor = document.getElementById('contenedor-magico');
+        for (let i = 0; i < 60; i++) {
+            const estrella = document.createElement('div');
+            estrella.className = 'estrella-fija';
+            estrella.setAttribute('style', `left:${Math.random()*100}vw; top:${Math.random()*100}vh; --d:${Math.random()*3+2}s; width:2px; height:2px; animation-delay:${Math.random()*5}s;`);
+            contenedor.appendChild(estrella);
+        }
+        setInterval(() => {
+            const destello = document.createElement('div');
+            destello.className = 'destello-caida';
+            destello.style.left = Math.random() * 100 + 'vw';
+            destello.style.setProperty('--d', Math.random() * 2 + 3 + 's');
+            contenedor.appendChild(destello);
+            setTimeout(() => destello.remove(), 5000);
+        }, 600);
+
+        // LÓGICA DE ARRASTRE (Híbrida: Táctil + Mouse)
+        const disco = document.getElementById('disco');
+        const radioContainer = document.getElementById('radio-container');
+        let activo = false;
+        let xOffset = 0, yOffset = 0;
+        let inicialX, inicialY;
+
+        function dropLogic(x, y) {
+            const rect = radioContainer.getBoundingClientRect();
+            // Verifica si el centro del disco está dentro de la radio
+            if (x > rect.left && x < rect.right && y > rect.top && y < rect.bottom) {
+                document.getElementById("escena-inicio").style.display = "none";
+                document.getElementById("pantalla-final").style.display = "flex";
+                document.getElementById("musica").play();
+            }
+        }
+
+        // --- GESTOS TÁCTILES (Móvil) ---
+        disco.addEventListener("touchstart", (e) => {
+            inicialX = e.touches[0].clientX - xOffset;
+            inicialY = e.touches[0].clientY - yOffset;
+            if (e.target === disco) activo = true;
+            radioContainer.classList.add('drag-over'); // Efecto visual
+        }, {passive: false});
+
+        document.addEventListener("touchmove", (e) => {
+            if (activo) {
+                e.preventDefault();
+                const actualX = e.touches[0].clientX - inicialX;
+                const actualY = e.touches[0].clientY - inicialY;
+                xOffset = actualX;
+                yOffset = actualY;
+                disco.style.transform = `translate3d(${actualX}px, ${actualY}px, 0)`;
+            }
+        }, {passive: false});
+
+        document.addEventListener("touchend", (e) => {
+            if (activo) {
+                const touch = e.changedTouches[0];
+                dropLogic(touch.clientX, touch.clientY);
+                activo = false;
+                radioContainer.classList.remove('drag-over');
+            }
+        });
+
+        // --- GESTOS MOUSE (PC) ---
+        disco.onmousedown = (e) => {
+            inicialX = e.clientX - xOffset;
+            inicialY = e.clientY - yOffset;
+            activo = true;
+            radioContainer.classList.add('drag-over');
+            // IMPORTANTE: Evita que el navegador intente arrastrar la imagen por defecto
+            e.preventDefault(); 
+        };
+
+        document.onmousemove = (e) => {
+            if (activo) {
+                const actualX = e.clientX - inicialX;
+                const actualY = e.clientY - inicialY;
+                xOffset = actualX;
+                yOffset = actualY;
+                disco.style.transform = `translate3d(${actualX}px, ${actualY}px, 0)`;
+            }
+        };
+
+        document.onmouseup = (e) => {
+            if (activo) {
+                dropLogic(e.clientX, e.clientY);
+                activo = false;
+                radioContainer.classList.remove('drag-over');
+            }
+        };
+
+        function volver() { location.reload(); }
+    </script>
+</body>
+</html>
